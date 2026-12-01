@@ -1,0 +1,110 @@
+# ==============================================================================
+# NoctaliaOS - Default Sway Configuration
+# ==============================================================================
+
+### Variables
+# Logo key (Mod4 = Super/Windows key, Mod1 = Alt)
+set $mod Mod4
+set $term foot
+set $ipc noctalia msg
+
+### Startup & Daemons
+# Launch Noctalia shell and Polkit authentication agent
+exec noctalia
+exec /usr/libexec/polkit-gnome-authentication-agent-1
+
+# Idle management and screen locking via Noctalia IPC
+exec swayidle -w \
+    timeout 300 '$ipc lock-screen' \
+    timeout 600 'swaymsg "output * power off"' resume 'swaymsg "output * power on"' \
+    before-sleep '$ipc lock-screen'
+
+### Input Configuration
+input type:keyboard {
+    # Switch between US and CZ layouts with Alt+Shift
+    xkb_layout "us,cz"
+    xkb_options "grp:alt_shift_toggle"
+}
+
+input type:touchpad {
+    tap enabled
+    natural_scroll enabled
+}
+
+### Appearance & Windows
+# Disable window titlebars for a clean tiling look
+default_border pixel 2
+default_floating_border pixel 2
+gaps inner 6
+gaps outer 2
+
+# Subtle border colors matching modern dark themes
+client.focused          #7aa2f7 #1a1b26 #c0caf5 #7aa2f7   #7aa2f7
+client.unfocused        #24283b #1a1b26 #565f89 #24283b   #24283b
+
+### Noctalia Shell Keybindings
+bindsym $mod+space exec $ipc panel-toggle launcher
+bindsym $mod+s exec $ipc panel-toggle control-center
+bindsym $mod+comma exec $ipc settings-toggle
+bindsym $mod+l exec $ipc lock-screen
+bindsym $mod+Escape exec $ipc panel-toggle session
+
+### Core Window Management Keybindings
+bindsym $mod+Return exec $term
+bindsym $mod+q kill
+bindsym $mod+Shift+c reload
+bindsym $mod+f fullscreen toggle
+bindsym $mod+Shift+space floating toggle
+
+# Drag floating windows with $mod + left mouse button
+floating_modifier $mod normal
+
+# Move focus (Vim keys & Arrow keys)
+bindsym $mod+h focus left
+bindsym $mod+j focus down
+bindsym $mod+k focus up
+bindsym $mod+l focus right
+bindsym $mod+Left focus left
+bindsym $mod+Down focus down
+bindsym $mod+Up focus up
+bindsym $mod+Right focus right
+
+# Move focused window
+bindsym $mod+Shift+h move left
+bindsym $mod+Shift+j move down
+bindsym $mod+Shift+k move up
+bindsym $mod+Shift+l move right
+bindsym $mod+Shift+Left move left
+bindsym $mod+Shift+Down move down
+bindsym $mod+Shift+Up move up
+bindsym $mod+Shift+Right move right
+
+# Switch to workspace
+bindsym $mod+1 workspace number 1
+bindsym $mod+2 workspace number 2
+bindsym $mod+3 workspace number 3
+bindsym $mod+4 workspace number 4
+bindsym $mod+5 workspace number 5
+
+# Move focused container to workspace
+bindsym $mod+Shift+1 move container to workspace number 1
+bindsym $mod+Shift+2 move container to workspace number 2
+bindsym $mod+Shift+3 move container to workspace number 3
+bindsym $mod+Shift+4 move container to workspace number 4
+bindsym $mod+Shift+5 move container to workspace number 5
+
+### Hardware & Media Keys
+bindsym --locked XF86AudioRaiseVolume exec $ipc volume-up
+bindsym --locked XF86AudioLowerVolume exec $ipc volume-down
+bindsym --locked XF86AudioMute exec $ipc volume-mute
+bindsym --locked XF86AudioMicMute exec wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle
+
+bindsym --locked XF86MonBrightnessUp exec $ipc brightness-up
+bindsym --locked XF86MonBrightnessDown exec $ipc brightness-down
+
+bindsym --locked XF86AudioPlay exec playerctl play-pause
+bindsym --locked XF86AudioNext exec playerctl next
+bindsym --locked XF86AudioPrev exec playerctl previous
+
+# Include system-wide drop-in configs if needed
+include /etc/sway/config.d/*
