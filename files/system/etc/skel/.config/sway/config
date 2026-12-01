@@ -11,7 +11,7 @@ set $ipc noctalia msg
 ### Startup & Daemons
 # Launch Noctalia shell and Polkit authentication agent
 exec noctalia
-exec /usr/libexec/polkit-gnome-authentication-agent-1
+exec lxqt-policykit-agent
 
 # Idle management and screen locking via Noctalia IPC
 exec swayidle -w \

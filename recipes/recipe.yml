@@ -18,16 +18,16 @@ modules:
       # Shell & basic utilities
       - noctalia
       - foot
-      - polkit-gnome             # Authentication agent for GUI apps
-      - pipewire                 # Audio server
+      - lxqt-policykit # Authentication agent for GUI apps
+      - pipewire # Audio server
       - wireplumber
-      - brightnessctl            # Screen brightness control
-      - playerctl                # Media keys control
+      - brightnessctl # Screen brightness control
+      - playerctl # Media keys control
 
   - type: systemd
     system:
       enabled:
-        - greetd.service         # Enable login manager on boot
+        - greetd.service # Enable login manager on boot
 
   - type: files
     files:
